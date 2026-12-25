@@ -59,3 +59,18 @@ function answer(q){
  return 'I do not have a reliable answer for that question yet. Try asking about HTML tags, forms, CSS Grid, Flexbox, colors, spacing or responsive layouts.';
 }
 window.tutorAnswer=answer;
+
+// Parameterized CSS recipes: generate exact values requested, not thousands of stored answers.
+const properties=[
+ ['margin','margin'],['padding','padding'],['gap','gap'],['width','width'],['height','height'],['font size','font-size'],['border radius','border-radius']
+];
+function numericRecipe(q){
+ const s=q.toLowerCase().replace(/-/g,' ');
+ if(!/\b(set|make|change|use|give|example|how|css)\b/.test(s))return null;
+ const n=s.match(/\b(\d+(?:\.\d+)?)\s*(px|rem|em|%)?(?![a-z0-9])/);
+ if(!n)return null;
+ const prop=properties.find(([key])=>s.includes(key));if(!prop)return null;
+ const unit=n[2]||'px';return 'Use this CSS declaration inside your selector:\n\n.example { '+prop[1]+': '+n[1]+unit+'; }\n\n'+(n[2]?'':'I assumed pixels; change the unit if needed.');
+}
+const baseAnswer=window.tutorAnswer;
+window.tutorAnswer=q=>numericRecipe(q)||baseAnswer(q);
