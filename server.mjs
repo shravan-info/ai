@@ -7,7 +7,7 @@ const root=path.dirname(fileURLToPath(import.meta.url));
 const port=Number(process.env.PORT||3000);
 const provider=process.env.AI_PROVIDER||'ollama';
 const system='You are Smart Education, an HTML and CSS tutor. Answer clearly in English with accurate explanations and practical code examples. Focus on HTML and CSS. If unsure, say so. Explain how to use the code. Do not claim to run code.';
-const allowed=new Set(['index.html','html.html','css.html','ask.html','ask.css','ask.js','tutor.js','tutor-extra.js','style.css','mathematics.html','science.html','history.html','geography.html','notes.html','question-bank.html','resources.html','about.html']);
+const allowed=new Set(['index.html','html.html','css.html','ask.html','ask.css','ask.js','tutor.js','tutor-extra.js','understand.js','style.css','mathematics.html','science.html','history.html','geography.html','notes.html','question-bank.html','resources.html','about.html']);
 const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8'};
 function json(res,status,data){res.writeHead(status,{'Content-Type':'application/json'});res.end(JSON.stringify(data))}
 http.createServer(async(req,res)=>{
