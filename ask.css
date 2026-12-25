@@ -14,3 +14,12 @@ main header,main #chat,main .disclaimer{flex-shrink:0}
 body.open #sidebar{height:auto}
 textarea{max-height:20vh;resize:none}
 @media(max-width:700px){#sidebar{height:auto}.suggestions{grid-template-columns:repeat(2,minmax(0,1fr))}.suggestions button{padding:10px;font-size:14px}#welcome{padding:12px 0}.spark{font-size:32px}.disclaimer{margin-bottom:6px}}
+
+.thinking{display:flex;align-items:center;gap:8px;color:#52627a}
+.thinking strong{margin:0 6px 0 0}
+.thinking-dots{display:inline-flex;gap:4px;align-items:center}
+.thinking-dots i{width:7px;height:7px;border-radius:50%;background:#4776dc;animation:thinkPulse 1s infinite ease-in-out}
+.thinking-dots i:nth-child(2){animation-delay:.15s}
+.thinking-dots i:nth-child(3){animation-delay:.3s}
+@keyframes thinkPulse{0%,70%,100%{opacity:.35;transform:translateY(0)}35%{opacity:1;transform:translateY(-5px)}}
+@media(prefers-reduced-motion:reduce){.thinking-dots i{animation:none}}
