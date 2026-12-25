@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ask HTML &amp; CSS | Smart Education</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="ask.css"></head><body class="ask"><header class="ask-header"><a href="index.html">Smart Education</a><nav><a href="index.html">Home</a><a href="ask.html" aria-current="page">Ask HTML &amp; CSS</a></nav></header><main class="ask-main"><p class="ask-label">HTML &amp; CSS Assistant</p><h1>What do you want to build?</h1><p>Explore quick answers or search the web for more HTML and CSS help.</p><form class="ask-form" action="https://www.google.com/search" method="get"><label for="query">Your question</label><input id="query" name="q" type="search" placeholder="How do I center a div with CSS?" required><button type="submit">Search Google ↗</button></form><p class="ask-note">Search opens Google results. Quick answers below are available on this site.</p><h2>Suggested questions</h2><div class="ask-grid"><a href="#center">Center a div</a><a href="#form">Create a form</a><a href="#grid">Use CSS Grid</a><a href="#mobile">Make a responsive page</a></div><h2>Quick answers</h2><details id="center"><summary>How do I center a div?</summary><p>Apply these rules to the parent:</p><pre>display: flex;
+justify-content: center;
+align-items: center;</pre><p>Give the parent enough height to see vertical centering.</p></details><details id="form"><summary>How do I create a form?</summary><pre>&lt;form action="/submit" method="post"&gt;
+  &lt;label for="email"&gt;Email&lt;/label&gt;
+  &lt;input id="email" name="email" type="email" required&gt;
+  &lt;button&gt;Submit&lt;/button&gt;
+&lt;/form&gt;</pre><p>The action needs a server endpoint to process submissions.</p></details><details id="grid"><summary>How do I use CSS Grid?</summary><pre>display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 16px;</pre><p>Apply these rules to the container.</p></details><details id="mobile"><summary>How do I make a page responsive?</summary><pre>@media (max-width: 600px) {
+  .cards { grid-template-columns: 1fr; }
+}</pre><p>Include the viewport meta tag in your HTML head.</p></details><p><a href="index.html">← Back to home</a></p></main></body></html>
