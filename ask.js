@@ -1,7 +1,7 @@
 const form=document.querySelector('#chat'), input=document.querySelector('#query'), log=document.querySelector('#conversation'), welcome=document.querySelector('#welcome'), send=document.querySelector('#send');let history=[];
 document.querySelector('#toggle').onclick=()=>{if(matchMedia('(max-width:700px)').matches)document.body.classList.toggle('open');else document.body.classList.toggle('closed')};
 document.querySelectorAll('.suggestions button').forEach(b=>b.onclick=()=>{input.value=b.textContent;input.focus()});
-function message(role,content){const el=document.createElement('div');el.className='message '+role;const label=document.createElement('strong');label.textContent=role==='user'?'You':'Assistant';el.append(label,document.createTextNode(content));log.append(el);return el}
+function message(role,content){const el=document.createElement('div');el.className='message '+role;const label=document.createElement('strong');label.textContent=role==='user'?'You':'Assistant';el.append(label,document.createTextNode(content));log.append(el);log.scrollTop=log.scrollHeight;return el}
 form.addEventListener('submit',e=>{e.preventDefault();const q=input.value.trim();if(!q)return;welcome.hidden=true;message('user',q);input.value='';message('assistant',window.tutorAnswer(q));input.focus()});
 input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();form.requestSubmit()}});
 const mic=document.querySelector('#mic'), micStatus=document.querySelector('#mic-status');
